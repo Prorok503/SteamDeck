@@ -39,8 +39,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "FxlSoul",
-        "repo": "SteamDeck"
+        "owner": "Prorok503",
+        "repo": "StreamDeck"
       }
     ]
   }
