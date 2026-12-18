@@ -1,0 +1,332 @@
+/* Настройки темы. Раскладка рассчитана и на небольшие мониторы. */
+:root {
+  color-scheme: dark;
+  --bg: #101217;
+  --card: #1b1e26;
+  --ink: #f3f5ff;
+  --muted: #a2aabf;
+  --border: #303440;
+  --input: #14171f;
+  --accent: #b4a1ff;
+  --selected: #302b47;
+  --good: #50d2b2;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --card: white;
+  --ink: #182136;
+  --muted: #59657d;
+  --border: #dfe3ed;
+  --input: #f4f6fb;
+  --accent: #6845cf;
+  --selected: #eee9ff;
+  --good: #00785a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.5 "Segoe UI",
+    sans-serif;
+  display: flex;
+  height: 100vh;
+}
+aside {
+  width: 205px;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 26px 15px;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+header {
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -0.6px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 9px;
+}
+.brand {
+  background: #a694ff;
+  color: #241e3c;
+  display: inline-grid;
+  place-content: center;
+  width: 32px;
+  height: 29px;
+  border-radius: 10px 10px 10px 2px;
+  letter-spacing: 1px;
+}
+nav {
+  margin: 44px 0;
+}
+footer {
+  margin-top: auto;
+  color: var(--muted);
+  padding: 8px;
+  font-size: 12px;
+}
+main {
+  overflow: auto;
+  flex: 1;
+  padding: 26px clamp(20px, 3vw, 54px) 60px;
+}
+section,
+#bar {
+  max-width: 1190px;
+  margin: auto;
+}
+#bar,
+.row,
+.title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+#bar {
+  margin-bottom: 20px;
+}
+h1 {
+  font-size: 27px;
+  margin: 0 auto 0 0;
+  letter-spacing: -0.7px;
+}
+h2 {
+  font-size: 17px;
+  margin: 0 auto 0 0;
+}
+p {
+  color: var(--muted);
+  margin: 7px 0 16px;
+  overflow-wrap: anywhere;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  background: var(--input);
+  color: var(--ink);
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+  max-width: 100%;
+  outline-color: var(--accent);
+}
+button {
+  cursor: pointer;
+  background: var(--card);
+  font-weight: 500;
+  transition: 0.15s;
+}
+button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+button.on {
+  color: var(--accent);
+  background: var(--selected);
+  border-color: transparent;
+}
+.primary,
+button.primary:hover {
+  background: #a994ff;
+  color: #211937;
+  border-color: #a994ff;
+  font-weight: 600;
+}
+.danger {
+  color: #ef787d;
+}
+nav button {
+  display: flex;
+  text-align: left;
+  width: 100%;
+  gap: 16px;
+  border: 0;
+  margin: 6px 0;
+  padding: 13px;
+  font-size: 15px;
+  align-items: center;
+  color: var(--muted);
+}
+nav svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.card {
+  padding: 19px 21px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  margin-bottom: 15px;
+  min-width: 0;
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+.row > * {
+  flex: 1 1 124px;
+  min-width: 0;
+}
+.row > button,
+.row > small,
+.row > span {
+  flex: 0 0 auto;
+}
+.row > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.fields,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 13px 15px;
+  margin: 14px 0;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(308px, 1fr));
+  align-items: start;
+}
+.grid > .card {
+  margin: 0;
+}
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+label.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 32px;
+  min-width: 32px;
+  height: 19px;
+  background: var(--border);
+  border: 0;
+  border-radius: 15px;
+  padding: 3px;
+  cursor: pointer;
+  margin: 0;
+}
+input:checked {
+  background: #8463ea;
+}
+input[type="checkbox"]:before {
+  display: block;
+  content: "";
+  border-radius: 50%;
+  background: white;
+  width: 13px;
+  height: 13px;
+}
+input:checked:before {
+  transform: translateX(13px);
+}
+input[type="color"] {
+  width: 100%;
+  padding: 4px;
+  height: 39px;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+  padding: 4px;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+  font:
+    13px Consolas,
+    monospace;
+  min-height: 100px;
+}
+small,
+.badge {
+  color: var(--muted);
+  font-size: 12px;
+}
+.badge {
+  background: var(--input);
+  border-radius: 20px;
+  padding: 5px 10px;
+  overflow-wrap: anywhere;
+}
+.ok {
+  color: var(--good);
+}
+.preview {
+  height: 225px;
+  background: radial-gradient(ellipse at 70% 20%, #555980, #232438 64%);
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 13px;
+  resize: vertical;
+  margin-bottom: 14px;
+}
+output {
+  position: fixed;
+  bottom: 22px;
+  right: 26px;
+  border-radius: 12px;
+  background: #423468;
+  color: white;
+  max-width: 62%;
+  padding: 14px 20px;
+  box-shadow: 0 8px 36px #0003;
+  overflow-wrap: anywhere;
+}
+details {
+  margin: 12px 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+.stat {
+  font-size: 24px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.log {
+  max-height: 300px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.log div {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+@media (max-width: 980px) {
+  aside {
+    width: 175px;
+    padding: 22px 10px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

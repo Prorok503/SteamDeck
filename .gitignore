@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+*.jsonl
+vault.json
+urls.json
+settings.json
+.env
