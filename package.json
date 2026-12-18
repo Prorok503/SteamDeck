@@ -20,6 +20,7 @@
   "build": {
     "appId": "studio.streamdesk.windows",
     "productName": "StreamDesk",
+    "artifactName": "${productName}-Setup-${version}.${ext}",
     "files": [
       "main.js",
       "preload.js",
