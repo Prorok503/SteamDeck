@@ -1,8 +1,8 @@
 {
-  "name": "streamdesk-windows",
-  "version": "0.1.1",
-  "description": "StreamDesk — студия чата и оверлеев для Windows",
-  "author": "StreamDesk",
+  "name": "live-stream-control-windows",
+  "version": "0.2.0",
+  "description": "Live Stream Control — студия чата и оверлеев для Windows",
+  "author": "Live Stream Control",
   "private": true,
   "main": "main.js",
   "scripts": {
@@ -18,31 +18,12 @@
     "electron-builder": "^26.0.12"
   },
   "build": {
-    "appId": "studio.streamdesk.windows",
-    "productName": "StreamDesk",
+    "appId": "studio.livestreamcontrol.windows",
+    "productName": "Live Stream Control",
     "artifactName": "${productName}-Setup-${version}.${ext}",
-    "files": [
-      "main.js",
-      "preload.js",
-      "player-preload.js",
-      "lib/**",
-      "public/**",
-      "assets/**"
-    ],
-    "win": {
-      "icon": "assets/icon.ico",
-      "target": "nsis"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true
-    },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "Prorok503",
-        "repo": "StreamDeck"
-      }
-    ]
+    "files": ["main.js", "preload.js", "player-preload.js", "lib/**", "public/**", "assets/**"],
+    "win": {"icon": "assets/icon.ico", "target": "nsis"},
+    "nsis": {"oneClick": false, "allowToChangeInstallationDirectory": true},
+    "publish": [{"provider": "github", "owner": "Prorok503", "repo": "StreamDeck"}]
   }
 }
